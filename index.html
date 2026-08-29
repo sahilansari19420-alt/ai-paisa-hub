@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Paisa Hub - AI Se Paise Kamao</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:Arial,sans-serif;
+  background:#080b18;
+  color:white;
+}
+header{
+  padding:18px 6%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  background:#0c1022;
+  position:sticky;
+  top:0;
+  z-index:10;
+}
+.logo{font-size:24px;font-weight:bold}
+.logo span{color:#25d366}
+nav a{
+  color:white;
+  text-decoration:none;
+  margin:0 10px;
+}
+.btn{
+  display:inline-block;
+  background:#20c957;
+  color:white;
+  padding:13px 22px;
+  border-radius:10px;
+  text-decoration:none;
+  border:0;
+  font-weight:bold;
+}
+.hero{
+  padding:80px 7%;
+  text-align:center;
+  background:linear-gradient(135deg,#10183d,#32115b);
+}
+.hero h1{
+  font-size:48px;
+  margin-bottom:20px;
+}
+.hero h1 span{color:#25d366}
+.hero p{
+  font-size:19px;
+  color:#ddd;
+  max-width:700px;
+  margin:0 auto 30px;
+}
+section{padding:55px 7%}
+.title{text-align:center;margin-bottom:30px}
+.title h2{font-size:32px}
+.title span{color:#25d366}
+
+.tools{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:18px;
+}
+.card{
+  background:#11172b;
+  border:1px solid #29314d;
+  padding:25px;
+  border-radius:16px;
+}
+.card h3{margin-bottom:10px}
+.card p{color:#bbb;line-height:1.5;margin-bottom:18px}
+.toolbtn{
+  background:#733cff;
+  color:white;
+  border:0;
+  padding:10px 16px;
+  border-radius:8px;
+  cursor:pointer;
+}
+
+.earning{
+  background:#10152a;
+}
+.ideas{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:18px;
+}
+.idea{
+  background:#171d34;
+  padding:25px;
+  border-radius:15px;
+  text-align:center;
+}
+.idea .icon{font-size:35px;margin-bottom:12px}
+
+.generator{
+  max-width:700px;
+  margin:auto;
+  background:#11172b;
+  padding:25px;
+  border-radius:16px;
+}
+select,textarea{
+  width:100%;
+  padding:14px;
+  margin:10px 0;
+  background:#080b18;
+  color:white;
+  border:1px solid #38415f;
+  border-radius:8px;
+}
+textarea{height:120px}
+.generate{
+  width:100%;
+  padding:14px;
+  background:#20c957;
+  color:white;
+  border:0;
+  border-radius:8px;
+  font-weight:bold;
+}
+#result{
+  margin-top:15px;
+  padding:15px;
+  background:#080b18;
+  border-radius:8px;
+  min-height:50px;
+  color:#ddd;
+}
+
+footer{
+  text-align:center;
+  padding:30px;
+  background:#060812;
+  color:#aaa;
+}
+
+@media(max-width:700px){
+  nav{display:none}
+  .hero h1{font-size:34px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">🤖 AI <span>PAISA</span> HUB</div>
+  <nav>
+    <a href="#tools">AI Tools</a>
+    <a href="#earning">Earning Ideas</a>
+    <a href="#generator">Generator</a>
+  </nav>
+  <a class="btn" href="#tools">Start Free</a>
+</header>
+
+<section class="hero">
+  <h1>AI Se Paise Kamao,<br><span>Smart Tarika Apnao!</span></h1>
+  <p>
+    Free AI tools, earning ideas aur useful prompts ki madad se
+    online earning ka safar shuru karo.
+  </p>
+  <a class="btn" href="#tools">Free AI Tools 🚀</a>
+</section>
+
+<section id="tools">
+  <div class="title">
+    <h2>Free <span>AI Tools</span></h2>
+    <p>Apna kaam AI ki madad se aasaan banao.</p>
+  </div>
+
+  <div class="tools">
+
+    <div class="card">
+      <h3>✍️ Instagram Caption</h3>
+      <p>Instagram posts ke liye engaging captions banao.</p>
+      <button class="toolbtn" onclick="useTool('Instagram Caption')">Use Now</button>
+    </div>
+
+    <div class="card">
+      <h3>👤 Instagram Bio</h3>
+      <p>Apni profile ke liye attractive bio ideas pao.</p>
+      <button class="toolbtn" onclick="useTool('Instagram Bio')">Use Now</button>
+    </div>
+
+    <div class="card">
+      <h3>🛍️ Product Description</h3>
+      <p>Online products ke liye description ideas banao.</p>
+      <button class="toolbtn" onclick="useTool('Product Description')">Use Now</button>
+    </div>
+
+    <div class="card">
+      <h3>🎬 Reels Script</h3>
+      <p>Instagram Reels ke liye short script ideas pao.</p>
+      <button class="toolbtn" onclick="useTool('Reels Script')">Use Now</button>
+    </div>
+
+    <div class="card">
+      <h3>📢 Business Ad Copy</h3>
+      <p>Apne business ke liye advertisement ideas banao.</p>
+      <button class="toolbtn" onclick="useTool('Business Ad')">Use Now</button>
+    </div>
+
+    <div class="card">
+      <h3>📄 Resume Maker</h3>
+      <p>Professional resume banane ke liye content ideas.</p>
+      <button class="toolbtn" onclick="useTool('Resume')">Use Now</button>
+    </div>
+
+  </div>
+</section>
+
+<section id="earning" class="earning">
+  <div class="title">
+    <h2>AI Se <span>Paise Kaise Kamaye?</span></h2>
+    <p>Beginner ke liye online earning ideas.</p>
+  </div>
+
+  <div class="ideas">
+
+    <div class="idea">
+      <div class="icon">🛒</div>
+      <h3>Online Selling</h3>
+      <p>AI se product titles, descriptions aur marketing content banao.</p>
+    </div>
+
+    <div class="idea">
+      <div class="icon">✍️</div>
+      <h3>Freelancing</h3>
+      <p>AI ki help se content writing aur social media services do.</p>
+    </div>
+
+    <div class="idea">
+      <div class="icon">▶️</div>
+      <h3>YouTube</h3>
+      <p>AI se video ideas, scripts aur titles banao.</p>
+    </div>
+
+    <div class="idea">
+      <div class="icon">📱</div>
+      <h3>Instagram</h3>
+      <p>AI ki madad se Reels aur social media content banao.</p>
+    </div>
+
+    <div class="idea">
+      <div class="icon">💻</div>
+      <h3>Digital Products</h3>
+      <p>Prompts, templates aur guides jaise digital products banao.</p>
+    </div>
+
+    <div class="idea">
+      <div class="icon">💰</div>
+      <h3>Affiliate Marketing</h3>
+      <p>Useful tools recommend karke commission kama sakte ho.</p>
+    </div>
+
+  </div>
+</section>
+
+<section id="generator">
+  <div class="title">
+    <h2>AI <span>Content Generator</span></h2>
+    <p>Topic choose karo aur sample content generate karo.</p>
+  </div>
+
+  <div class="generator">
+
+    <select id="type">
+      <option>Instagram Caption</option>
+      <option>Instagram Bio</option>
+      <option>Product Description</option>
+      <option>Reels Script</option>
+      <option>Business Ad</option>
+    </select>
+
+    <textarea id="topic" placeholder="Example: Clothing shop, fitness, mobile shop..."></textarea>
+
+    <button class="generate" onclick="generateContent()">
+      Generate Content 🚀
+    </button>
+
+    <div id="result">
+      Yahan aapka generated content dikhega.
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  <h3>🤖 AI PAISA HUB</h3>
+  <p>AI Tools • Earning Ideas • Prompts</p>
+  <p>© 2026 AI Paisa Hub</p>
+</footer>
+
+<script>
+
+function useTool(name){
+  document.getElementById("generator").scrollIntoView({
+    behavior:"smooth"
+  });
+  document.getElementById("type").value=name;
+}
+
+function generateContent(){
+
+  let type=document.getElementById("type").value;
+  let topic=document.getElementById("topic").value;
+
+  if(topic.trim()===""){
+    document.getElementById("result").innerText=
+    "Pehle apna topic likho.";
+    return;
+  }
+
+  let text="";
+
+  if(type==="Instagram Caption"){
+    text="🔥 "+topic+
+    " ke liye best choice! Quality aur style dono ek saath. ❤️ #trending #viral #instagram";
+  }
+
+  else if(type==="Instagram Bio"){
+    text="✨ "+topic+
+    " | Helping people grow 🚀 | DM for details 📩";
+  }
+
+  else if(type==="Product Description"){
+    text="Premium "+topic+
+    " — stylish, useful aur quality-focused product. Aaj hi order karein!";
+  }
+
+  else if(type==="Reels Script"){
+    text="Hook: Kya aap "+topic+
+    " ke baare mein jaante hain?\\n\\nMain aapko 3 important tips bataunga...\\n\\nFollow for more!";
+  }
+
+  else{
+    text="🚀 "+topic+
+    " ke liye special offer! Aaj hi contact karein aur apna order/bookिंग confirm karein.";
+  }
+
+  document.getElementById("result").innerText=text;
+}
+
+</script>
+
+</body>
+</html>
+Ab kya karna hai 👇
